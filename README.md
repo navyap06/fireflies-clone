@@ -231,27 +231,8 @@ Open **http://localhost:3000** in your browser and sign in with `navya@fireflies
 
 ---
 
-## Deployment Guide (Render + Vercel)
+## Deployment (Render + Vercel)
 
-> **Important Note on Ephemeral Disks:** Free-tier cloud hosts (Render/Railway) reset container disks on restarts or deploys. On every startup, FastAPI automatically initializes the SQLite schema and calls `seed_database_if_empty(db)` so the 6 sample meetings and demo account re-seed immediately even on a fresh ephemeral disk.
-
-### Step 1: Deploy Backend on Render (or Railway)
-1. Push this repository to GitHub.
-2. On **Render**, click **New -> Blueprint** (uses root `render.yaml`) or **New -> Web Service**:
-   - **Root Directory:** `backend`
-   - **Build Command:** `pip install -r requirements.txt`
-   - **Start Command:** `uvicorn app.main:app --host 0.0.0.0 --port $PORT`
-   - **Health Check Path:** `/api/health`
-   - *(Alternative)* Use `backend/Dockerfile` on Railway or Render Docker runtime.
-3. Set Backend Environment Variables:
-   - `DATABASE_URL=sqlite:///./fireflies.db`
-   - `AUTH_SECRET=<long-random-secret>`
-   - `CORS_ORIGINS=https://fireflies-clone-pi-liard.vercel.app,http://localhost:3000` *(add your Vercel URL right after Step 2)*
-   - *(Optional)* `OPENAI_API_KEY`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM`
-
-### Step 2: Deploy Frontend on Vercel
-1. Import the GitHub repository into **Vercel**.
-2. Set **Root Directory** to `frontend` (Framework Preset: **Next.js**).
-3. Set Frontend Environment Variable:
-   - `NEXT_PUBLIC_API_URL=https://fireflies-clone-xukn.onrender.com` *(no trailing slash)*
-4. Deploy, then copy the generated Vercel domain back into Render's `CORS_ORIGINS` env var and update the **Live Demo** link at the top of this README.
+- **Frontend (Vercel):** Deployed from `frontend/` (Next.js) at [https://fireflies-clone-pi-liard.vercel.app](https://fireflies-clone-pi-liard.vercel.app) with `NEXT_PUBLIC_API_URL` pointing to the hosted FastAPI service.
+- **Backend (Render):** Deployed from `backend/` via `render.yaml` (`uvicorn app.main:app --host 0.0.0.0 --port $PORT`, health check `/api/health`) or `backend/Dockerfile`, with `DATABASE_URL`, `AUTH_SECRET`, and `CORS_ORIGINS` configured via environment variables.
+- **Ephemeral Disk Auto-Seeding:** On startup, FastAPI initializes the SQLite schema and calls `seed_database_if_empty(db)` so the 6 sample meetings and demo account (`navya@fireflies.ai`) are automatically populated even after container restarts on free-tier hosts.
