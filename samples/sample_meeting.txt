@@ -1,0 +1,5 @@
+[00:04] NAVYA: Welcome everyone to our weekly product and engineering sync.
+[00:18] Sarah Chen: Backend API latency dropped by 38% after indexing transcript search in SQLite.
+[00:36] Marcus Vance: I will finalize the responsive meeting detail drawer and export menu today.
+[00:52] Priya Nair: Sounds great—I'll share the updated dark-mode accessibility checklist by Friday.
+[01:08] NAVYA: Let's schedule our design partner beta walkthrough for next Tuesday morning.

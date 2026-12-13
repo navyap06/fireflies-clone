@@ -1,0 +1,20 @@
+[
+  {
+    "speaker": "Sarah Chen",
+    "start_time": 0,
+    "end_time": 12,
+    "text": "Let's verify the WebSocket streaming pipeline and automated email summary delivery."
+  },
+  {
+    "speaker": "Liam O'Connor",
+    "start_time": 13,
+    "end_time": 26,
+    "text": "I will add regression tests for VTT timestamps and action item due-date validation."
+  },
+  {
+    "speaker": "Marcus Vance",
+    "start_time": 27,
+    "end_time": 40,
+    "text": "Markdown, TXT, JSON, and PDF exports are verified and ready for the demo."
+  }
+]

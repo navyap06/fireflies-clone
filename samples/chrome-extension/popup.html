@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Fireflies Meet Sync</title>
+    <style>
+      body {
+        width: 310px;
+        margin: 0;
+        padding: 14px;
+        background: #0f1017;
+        color: #f8fafc;
+        font-family: Inter, system-ui, -apple-system, sans-serif;
+        font-size: 12px;
+      }
+      .header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 10px;
+      }
+      .title {
+        font-weight: 700;
+        font-size: 14px;
+        color: #fff;
+      }
+      .badge {
+        padding: 3px 8px;
+        border-radius: 999px;
+        font-size: 10px;
+        font-weight: 600;
+      }
+      .ok {
+        background: rgba(16, 185, 129, 0.18);
+        color: #34d399;
+      }
+      .warn {
+        background: rgba(245, 158, 11, 0.18);
+        color: #fbbf24;
+      }
+      .card {
+        background: #171824;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 10px;
+        padding: 10px;
+        margin-bottom: 10px;
+      }
+      .row {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 5px;
+      }
+      .label {
+        color: #94a3b8;
+      }
+      button {
+        width: 100%;
+        border: 0;
+        border-radius: 8px;
+        padding: 8px 12px;
+        background: #6d4aff;
+        color: #fff;
+        font-weight: 600;
+        cursor: pointer;
+        font-size: 12px;
+      }
+      button:hover {
+        background: #5b38eb;
+      }
+      .muted {
+        color: #f87171;
+        font-weight: 600;
+      }
+      .live {
+        color: #34d399;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header">
+      <div class="title">Fireflies Meet Sync</div>
+      <span id="conn-badge" class="badge warn">Checking...</span>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <span class="label">Live Session</span>
+        <span id="sess-title">None</span>
+      </div>
+      <div class="row">
+        <span class="label">Google Meet Mic</span>
+        <span id="mic-state">Unknown</span>
+      </div>
+      <div class="row">
+        <span class="label">Active Speaker</span>
+        <span id="active-speaker">—</span>
+      </div>
+      <div class="row" style="margin-bottom: 0">
+        <span class="label">Participants</span>
+        <span id="part-count">0</span>
+      </div>
+    </div>
+
+    <button id="refresh-btn" type="button">Reconnect to Active /live Session</button>
+    <p id="hint" style="color: #94a3b8; font-size: 11px; margin: 8px 0 0; line-height: 1.4">
+      Keep a Google Meet tab open and a Fireflies session running on localhost:3000/live.
+    </p>
+    <script src="popup.js"></script>
+  </body>
+</html>

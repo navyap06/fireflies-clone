@@ -1,0 +1,37 @@
+# Dependencies
+node_modules/
+.next/
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+.pytest_cache/
+dist/
+build/
+*.tsbuildinfo
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+*.key
+*.pem
+
+# Databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Recorded / Uploaded Media & Uploads
+uploads/
+backend/media/*.webm
+backend/media/*.wav
+backend/media/*.ogg
+backend/media/*.mp3
+backend/media/*.m4a
+backend/media/*.mp4
+
+# OS & Editor
+.DS_Store
+Thumbs.db
