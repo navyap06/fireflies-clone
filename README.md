@@ -2,7 +2,8 @@
 
 A full-stack clone of **Fireflies.ai** built with **Next.js 15 (TypeScript)**, **FastAPI (Python)**, and **SQLite**.
 
-> **Live Demo:** `[Pending deployment — update with your Vercel URL after deploying]`  
+> **Live Demo (Frontend):** [https://fireflies-clone-pi-liard.vercel.app](https://fireflies-clone-pi-liard.vercel.app)  
+> **Live API (Backend):** [https://fireflies-clone-xukn.onrender.com/api/health](https://fireflies-clone-xukn.onrender.com/api/health)  
 > **Demo Account:** `navya@fireflies.ai` / `Fireflies@2026` *(auto-seeded on startup)*
 
 It replicates the Fireflies workspace experience: a public landing page with authentication (`/login`, `/register`), an **AskFred AI Teammate** home workspace, a **Meetings Notebook** library (`My Meetings` with `Hosted by me` / `Shared with me`, `#channels`, search/filter/sort), an interactive **Meeting & Transcript Detail** workspace with a bidirectionally synced waveform player, inline transcript editing, soundbites & comments, AI summaries, chapter outlines, speaker talk-time analytics, AskFred Q&A, cross-meeting action items, a **Live Meeting Room** with **Admit Meeting Agent** and browser tab/mic capture, email summary delivery (SMTP or in-app SQLite Outbox), and exports (`.md`, `.txt`, `.json`, Print/PDF).
@@ -245,12 +246,12 @@ Open **http://localhost:3000** in your browser and sign in with `navya@fireflies
 3. Set Backend Environment Variables:
    - `DATABASE_URL=sqlite:///./fireflies.db`
    - `AUTH_SECRET=<long-random-secret>`
-   - `CORS_ORIGINS=https://<your-vercel-app>.vercel.app,http://localhost:3000` *(add your Vercel URL right after Step 2)*
+   - `CORS_ORIGINS=https://fireflies-clone-pi-liard.vercel.app,http://localhost:3000` *(add your Vercel URL right after Step 2)*
    - *(Optional)* `OPENAI_API_KEY`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM`
 
 ### Step 2: Deploy Frontend on Vercel
 1. Import the GitHub repository into **Vercel**.
 2. Set **Root Directory** to `frontend` (Framework Preset: **Next.js**).
 3. Set Frontend Environment Variable:
-   - `NEXT_PUBLIC_API_URL=https://<your-backend-service>.onrender.com` *(no trailing slash)*
-4. Deploy, then copy the generated `https://<your-vercel-app>.vercel.app` domain back into Render's `CORS_ORIGINS` env var and update the **Live Demo** link at the top of this README.
+   - `NEXT_PUBLIC_API_URL=https://fireflies-clone-xukn.onrender.com` *(no trailing slash)*
+4. Deploy, then copy the generated Vercel domain back into Render's `CORS_ORIGINS` env var and update the **Live Demo** link at the top of this README.
